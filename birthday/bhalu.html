@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Happiness for Khushi</title>
+    <style>
+        /* Base styles for body */
+        body {
+            background-color: black;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            transition: background-color 1s ease;
+            font-family: sans-serif;
+            overflow: hidden; 
+            position: relative;
+        }
+        /* Styles for when the light is on (Peach color) */
+        .light-on {
+            background-color: #ffe5b4; 
+            color: black;
+        }
+        
+        /* --- VISUAL ELEMENTS STYLES --- */
+        
+        /* Container for the main content (Cake and static message), positioned in the middle */
+        .content-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 7;
+            text-align: center;
+            opacity: 0; 
+            transition: opacity 0.5s ease;
+        }
+        
+        /* Styles for the Birthday Ribbon (Top) */
+        #birthdayRibbon {
+            position: absolute; 
+            top: -200px; 
+            left: 50%;
+            transform: translateX(-50%); 
+            width: 90%; 
+            max-width: 800px; 
+            height: auto;
+            opacity: 0; 
+            transition: top 1s ease-out, opacity 1s ease-out;
+            z-index: 5;
+        }
+        #birthdayRibbon.active {
+            top: 20px; 
+            opacity: 1;
+        }
+        
+        /* Styles for Balloons (Bottom) */
+        #balloonBorder {
+            position: absolute;
+            bottom: -150px; 
+            left: 0;
+            width: 150%; 
+            height: auto;
+            opacity: 0;
+            transition: bottom 1s ease-out, opacity 0.5s ease-out; 
+            z-index: 6; 
+        }
+        #balloonBorder.active {
+            bottom: 0; 
+            opacity: 1;
+        }
+        #balloonBorder.float-away {
+            bottom: 120vh; 
+            opacity: 0; 
+            transition: bottom 4s linear, opacity 6.5s ease-in; 
+        }
+
+        /* Styles for Cake */
+        #cakeImage {
+            position: relative;
+            left: 100vw; 
+            width: 80%; 
+            max-width: 300px; 
+            height: auto;
+            margin: 20px auto;
+            transition: left 1s ease-out; 
+        }
+        #cakeImage.slide-in {
+            left: 0; 
+        }
+
+        /* --- STYLES FOR FALLING FLOWERS --- */
+        .flower {
+            position: absolute;
+            top: -50px; 
+            font-size: 24px;
+            pointer-events: none; 
+            animation: fall var(--duration) linear forwards; 
+            z-index: 8;
+        }
+
+        /* Define the falling animation */
+        @keyframes fall {
+            to {
+                transform: translateY(120vh) rotate(360deg); 
+            }
+        }
+        
+        /* --- BUTTONS STYLES --- */
+
+        /* Control panel for buttons */
+        .control-panel {
+            margin-bottom: 50px;
+            display: flex;
+            gap: 20px;
+            z-index: 10; 
+        }
+        /* General button styles */
+        .btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: 2px solid rgb(0, 0, 0);
+            background-color: yellow;
+            color: rgb(1, 0, 0);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        /* Button styles when light is on */
+        .light-on .btn {
+            border: 2px solid black;
+            color: black;
+        }
+
+        /* Hide buttons that haven't been clicked/revealed yet */
+        #musicButton, #decorateButton, #balloonButton, #cakeButton, #finalMessageButton {
+            display: none;
+        }
+
+        /* Media queries for responsiveness */
+        @media (max-width: 600px) {
+            .control-panel {
+                flex-direction: column;
+                gap: 10px;
+                margin-bottom: 20px;
+            }
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <img id="birthdayRibbon" src="banner.png" alt="Happy Birthday Ribbon">
+    <img id="balloonBorder" src="Balloon-Border.png" alt="Balloon Border">
+
+    <div class="content-container" id="contentContainer">
+        <img id="cakeImage" src="cake.png" alt="Birthday Cake">
+        <h1 id="mainMessage" style="margin-top: 20px;">Happy Birthday, Khushi!</h1>
+        <p>I hope you have the most joyful day!</p>
+    </div>
+
+    <div class="control-panel">
+        <button id="lightButton" class="btn" onclick="turnLightOn()">TURN LIGHT ON 💡</button>
+        <button id="musicButton" class="btn" onclick="playMusic()">PLAY THE MUSIC 🎵</button>
+        <button id="decorateButton" class="btn" onclick="decoratePage()">LET'S DECORATE 🎊</button>
+        <button id="balloonButton" class="btn" onclick="flyBalloons()">FLY THE BALLOONS 🎈</button>
+        <button id="cakeButton" class="btn" onclick="showCake()">MOST DELICIOUS CAKE 🎂</button>
+        <button id="finalMessageButton" class="btn" onclick="goToMessagePage()">A SPECIAL MESSAGE 😋</button> 
+    </div>
+
+    <audio id="backgroundMusic" src="11_11 (Instrumental).mp3" preload="auto"></audio>
+
+    <script>
+        const body = document.body;
+        const lightButton = document.getElementById('lightButton');
+        const musicButton = document.getElementById('musicButton');
+        const decorateButton = document.getElementById('decorateButton');
+        const balloonButton = document.getElementById('balloonButton');
+        const cakeButton = document.getElementById('cakeButton');
+        const finalMessageButton = document.getElementById('finalMessageButton');
+        const contentContainer = document.getElementById('contentContainer');
+        const music = document.getElementById('backgroundMusic');
+        const birthdayRibbon = document.getElementById('birthdayRibbon');
+        const balloonBorder = document.getElementById('balloonBorder');
+        const cakeImage = document.getElementById('cakeImage');
+        let flowerInterval; 
+
+        // 💡 FIX: The button is hidden initially by CSS and JavaScript to ensure it only appears after the timer.
+
+        function turnLightOn() {
+            body.classList.add('light-on');
+            lightButton.style.display = 'none';
+            musicButton.style.display = 'block';
+        }
+
+        function playMusic() {
+            music.play();
+            musicButton.style.display = 'none';
+            decorateButton.style.display = 'block';
+        }
+
+        function decoratePage() {
+            birthdayRibbon.classList.add('active');
+            decorateButton.style.display = 'none';
+            balloonButton.style.display = 'block';
+        }
+
+        function flyBalloons() {
+            balloonBorder.classList.add('active'); 
+            balloonButton.style.display = 'none';
+            
+            setTimeout(() => {
+                balloonBorder.classList.add('float-away');
+            }, 500); 
+
+            setTimeout(() => {
+                 cakeButton.style.display = 'block'; 
+            }, 2000); 
+        }
+
+        function createFlower() {
+            const flowers = ['🌸', '💮'];
+            const flower = document.createElement('div');
+            flower.classList.add('flower');
+            
+            flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+            const startX = Math.random() * 100;
+            flower.style.left = startX + 'vw';
+            
+            const duration = Math.random() * 5 + 5; 
+            flower.style.setProperty('--duration', duration + 's'); 
+
+            body.appendChild(flower);
+
+            setTimeout(() => {
+                flower.remove();
+            }, duration * 1000);
+        }
+
+        function startFlowerFall() {
+            // Start generating flowers every 500ms
+            flowerInterval = setInterval(createFlower, 500);
+
+            // Stop generating and show the final button after 7 seconds
+            setTimeout(() => {
+                clearInterval(flowerInterval); // Stop the flowers from generating
+                finalMessageButton.style.display = 'block'; // THIS IS THE KEY LINE
+            }, 4000); // 7 seconds (7000 milliseconds)
+        }
+
+
+        function showCake() {
+            cakeButton.style.display = 'none';
+            contentContainer.style.opacity = 1;
+            cakeImage.classList.add('slide-in');
+            
+            // Wait for the cake to arrive (1 second transition) and then start the flowers
+            setTimeout(() => {
+                startFlowerFall();
+            }, 1000);
+        }
+
+        function goToMessagePage() {
+            // Navigate to the next HTML page
+            window.location.href = 'gorila.html';
+        }
+    </script>
+
+</body>
+</html>

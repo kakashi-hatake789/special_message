@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter of Love</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe5f0 50%, #fff0f8 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 28px;
+            animation: fall linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes fall {
+            0% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .letter-container {
+            background: white;
+            width: 95%;
+            max-width: 600px;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .letter-header h1 {
+            color: #d63384;
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-transform: capitalize;
+            word-wrap: break-word;
+        }
+
+        .decorative-flowers {
+            font-size: 22px;
+            margin: 10px 0;
+        }
+
+        .letter-content {
+            color: #333;
+            line-height: 1.8;
+            font-size: 17px;
+            text-align: justify;
+            word-wrap: break-word;
+        }
+
+        .letter-content p {
+            margin-bottom: 18px;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 25px;
+            font-style: italic;
+            color: #d63384;
+            font-size: 18px;
+        }
+
+        .corner-flower {
+            position: absolute;
+            font-size: 35px;
+            opacity: 0.6;
+        }
+
+        .top-left { top: 10px; left: 10px; }
+        .top-right { top: 10px; right: 10px; }
+        .bottom-left { bottom: 10px; left: 10px; }
+        .bottom-right { bottom: 10px; right: 10px; }
+
+        .interactive-flower {
+            position: absolute;
+            font-size: 32px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .interactive-flower:hover {
+            transform: scale(1.3) rotate(20deg);
+        }
+
+        /* 🌸 Mobile Responsive Adjustments 🌸 */
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .letter-container {
+                padding: 30px 20px;
+            }
+
+            .letter-header h1 {
+                font-size: 24px;
+            }
+
+            .letter-content {
+                font-size: 16px;
+                line-height: 1.7;
+            }
+
+            .corner-flower {
+                font-size: 28px;
+            }
+
+            .flower {
+                font-size: 24px;
+            }
+
+            .signature {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .letter-header h1 {
+                font-size: 22px;
+            }
+            .letter-content {
+                font-size: 15px;
+            }
+            .corner-flower {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🎵 Hidden Audio Player -->
+    <audio id="bg-music" src="tera.mp3" preload="auto" loop></audio>
+
+    <div class="letter-container">
+        <div class="corner-flower top-left">🌸</div>
+        <div class="corner-flower top-right">💮</div>
+        <div class="corner-flower bottom-left">💮</div>
+        <div class="corner-flower bottom-right">🌸</div>
+
+        <div class="letter-header">
+            <h1>a special message for you</h1>
+            <div class="decorative-flowers"></div>
+        </div>
+
+        <div class="letter-content">
+            <p>dear khushi</p>
+            <p>“I know life isn’t always easy — with studies, expectations, and everything around you. But I just want you to remember… you’re doing amazing, and you deserve to celebrate yourself too. Stay strong, keep shining, and don’t forget that your happiness matters the most.” 🌸</p>
+            <p>sorry😅 and thankyou 😋</p>
+            <p>once again happy birthday madam ji.</p>
+            <div class="signature"><br></div>
+        </div>
+    </div>
+
+    <script>
+        const flowerTypes = ['🌸', '💮'];
+
+        // 🌸 Falling Flowers Animation
+        function createFallingFlower() {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.textContent = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+            flower.style.left = Math.random() * 100 + '%';
+            flower.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            flower.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(flower);
+
+            setTimeout(() => {
+                flower.remove();
+            }, 7000);
+        }
+
+        setInterval(createFallingFlower, 400);
+
+        // 🌸 Click Flowers
+        document.body.addEventListener('click', function(e) {
+            if (!e.target.closest('.letter-container')) {
+                const interactiveFlower = document.createElement('div');
+                interactiveFlower.className = 'interactive-flower';
+                interactiveFlower.textContent = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+                interactiveFlower.style.left = e.clientX - 20 + 'px';
+                interactiveFlower.style.top = e.clientY - 20 + 'px';
+                document.body.appendChild(interactiveFlower);
+
+                setTimeout(() => {
+                    interactiveFlower.style.opacity = '0';
+                    interactiveFlower.style.transform = 'translateY(-50px) scale(1.5)';
+                }, 10);
+
+                setTimeout(() => {
+                    interactiveFlower.remove();
+                }, 1000);
+            }
+        });
+
+        // 🌸 Corner Flower Animations
+        const cornerFlowers = document.querySelectorAll('.corner-flower');
+        cornerFlowers.forEach(flower => {
+            flower.addEventListener('mouseenter', function() {
+                this.style.transform = 'rotate(360deg) scale(1.2)';
+                this.style.transition = 'all 0.5s ease';
+            });
+            flower.addEventListener('mouseleave', function() {
+                this.style.transform = 'rotate(0deg) scale(1)';
+            });
+        });
+
+        // 🎵 Auto Play Music When Page Loads
+        window.addEventListener('load', () => {
+            const audio = document.getElementById('bg-music');
+            audio.volume = 0.6; // optional: set volume lower
+            const playMusic = () => {
+                audio.play().catch(() => {
+                    // If browser blocks autoplay, wait for first click
+                    document.addEventListener('click', () => {
+                        audio.play();
+                    }, { once: true });
+                });
+            };
+            playMusic();
+        });
+    </script>
+</body>
+</html>
